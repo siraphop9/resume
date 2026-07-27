@@ -3,43 +3,55 @@
 @theme {
   --font-sans: var(--font-kanit), "Kanit", sans-serif;
 
-  --color-background: #0a0a0a;
-  --color-surface: #141414;
-  --color-surface-elevated: #1a1a1a;
-  --color-border: rgba(255,255,255,0.08);
-  --color-border-hover: rgba(255,255,255,0.15);
-  --color-primary: #0090FF;
-  --color-primary-hover: #0588F0;
+  /* ── Palette: Dark Navy (Professional & Clean) ── */
+  --color-background: #0f1117;
+  --color-surface: #181c27;
+  --color-surface-elevated: #1e2235;
+  --color-border: rgba(255,255,255,0.07);
+  --color-border-hover: rgba(255,255,255,0.14);
+  --color-primary: #4F8EF7;
+  --color-primary-hover: #6BA3F9;
   --color-primary-foreground: #ffffff;
-  --color-muted: rgba(255,255,255,0.5);
-  --color-foreground: rgba(255,255,255,0.95);
+  --color-muted: rgba(200,210,240,0.45);
+  --color-foreground: rgba(230,235,255,0.95);
 
-  /* rainbow colors */
-  --color-1: #ff0080;
-  --color-2: #ff8c00;
-  --color-3: #40e0d0;
-  --color-4: #0090ff;
-  --color-5: #9400d3;
+  /* accent rainbow */
+  --color-1: #4F8EF7;
+  --color-2: #7C5FF5;
+  --color-3: #38BDF8;
+  --color-4: #34D399;
+  --color-5: #A78BFA;
 
-  --animate-rainbow: rainbow 4s linear infinite;
-  --animate-aurora: aurora 10s linear infinite;
+  --animate-rainbow: rainbow 5s linear infinite;
+  --animate-aurora: aurora 12s linear infinite;
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
 
   body {
-    background-color: #0a0a0a;
-    color: rgba(255,255,255,0.95);
+    background-color: #0f1117;
+    color: rgba(230,235,255,0.92);
     font-family: var(--font-sans);
   }
 
   ::selection {
-    background: #0090FF;
+    background: #4F8EF7;
     color: #fff;
   }
 
-  * { border-color: rgba(255,255,255,0.08); }
+  * { border-color: rgba(255,255,255,0.07); }
+}
+
+/* Subtle dot-grid texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 @keyframes rainbow {
@@ -53,7 +65,7 @@
   100% { background-position: 0% 50%; }
 }
 
-/* ─── Rainbow border button base ─── */
+/* ─── Primary Button ─── */
 .btn-rainbow-primary {
   position: relative;
   display: inline-flex;
@@ -69,8 +81,6 @@
   cursor: pointer;
   transition: opacity 0.2s, transform 0.2s;
   border: calc(0.125rem) solid transparent;
-
-  /* White fill inside, rainbow border */
   background:
     linear-gradient(#ffffff, #ffffff),
     linear-gradient(#ffffff 50%, rgba(255,255,255,0.6) 80%, rgba(0,0,0,0)),
@@ -78,8 +88,8 @@
   background-size: auto, auto, 200% auto;
   background-clip: padding-box, border-box, border-box;
   background-origin: border-box;
-  color: #0a0a0a;
-  animation: rainbow 4s linear infinite;
+  color: #0f1117;
+  animation: rainbow 5s linear infinite;
 }
 
 .btn-rainbow-primary::before {
@@ -94,16 +104,13 @@
   background: linear-gradient(90deg, var(--color-1), var(--color-5), var(--color-3), var(--color-4), var(--color-2));
   background-size: 200% auto;
   filter: blur(12px);
-  animation: rainbow 4s linear infinite;
+  animation: rainbow 5s linear infinite;
   border-radius: 9999px;
 }
 
-.btn-rainbow-primary:hover {
-  transform: translateY(-1px);
-  opacity: 0.95;
-}
+.btn-rainbow-primary:hover { transform: translateY(-1px); opacity: 0.95; }
 
-/* ─── Rainbow border button secondary (dark fill) ─── */
+/* ─── Secondary Button ─── */
 .btn-rainbow-secondary {
   position: relative;
   display: inline-flex;
@@ -119,17 +126,15 @@
   cursor: pointer;
   transition: opacity 0.2s, transform 0.2s;
   border: calc(0.125rem) solid transparent;
-
-  /* Dark fill inside, rainbow border */
   background:
-    linear-gradient(#0a0a0a, #0a0a0a),
-    linear-gradient(#0a0a0a 50%, rgba(255,255,255,0.15) 80%, rgba(0,0,0,0)),
+    linear-gradient(#0f1117, #0f1117),
+    linear-gradient(#0f1117 50%, rgba(255,255,255,0.15) 80%, rgba(0,0,0,0)),
     linear-gradient(90deg, var(--color-1), var(--color-5), var(--color-3), var(--color-4), var(--color-2));
   background-size: auto, auto, 200% auto;
   background-clip: padding-box, border-box, border-box;
   background-origin: border-box;
-  color: rgba(255,255,255,0.9);
-  animation: rainbow 4s linear infinite;
+  color: rgba(230,235,255,0.9);
+  animation: rainbow 5s linear infinite;
 }
 
 .btn-rainbow-secondary::before {
@@ -144,11 +149,8 @@
   background: linear-gradient(90deg, var(--color-1), var(--color-5), var(--color-3), var(--color-4), var(--color-2));
   background-size: 200% auto;
   filter: blur(12px);
-  animation: rainbow 4s linear infinite;
+  animation: rainbow 5s linear infinite;
   border-radius: 9999px;
 }
 
-.btn-rainbow-secondary:hover {
-  transform: translateY(-1px);
-  opacity: 0.9;
-}
+.btn-rainbow-secondary:hover { transform: translateY(-1px); opacity: 0.9; }

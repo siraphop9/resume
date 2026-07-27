@@ -42,9 +42,12 @@ const SOCIALS = [
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-      <div className="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-6">
-        <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
+    <footer
+      className="relative"
+      style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+    >
+      <div className="max-w-5xl mx-auto px-6 py-7 flex flex-col sm:flex-row justify-between items-center gap-5">
+        <p className="text-sm" style={{ color: "rgba(180,195,240,0.35)" }}>
           © {year} Kong. สงวนลิขสิทธิ์
         </p>
 
@@ -57,21 +60,23 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               title={s.name}
-              className="flex items-center justify-center w-9 h-9 rounded-full transition-all duration-200"
+              className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200 hover:-translate-y-0.5"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                color: "rgba(255,255,255,0.45)",
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,255,255,0.07)",
+                color: "rgba(180,195,240,0.4)",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "rgba(0,144,255,0.12)";
-                (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(0,144,255,0.3)";
-                (e.currentTarget as HTMLAnchorElement).style.color = "#5EB1EF";
+                const el = e.currentTarget as HTMLAnchorElement;
+                el.style.background = "rgba(79,142,247,0.1)";
+                el.style.borderColor = "rgba(79,142,247,0.25)";
+                el.style.color = "#7C9EF9";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.04)";
-                (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.08)";
-                (e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.45)";
+                const el = e.currentTarget as HTMLAnchorElement;
+                el.style.background = "rgba(255,255,255,0.03)";
+                el.style.borderColor = "rgba(255,255,255,0.07)";
+                el.style.color = "rgba(180,195,240,0.4)";
               }}
             >
               {s.icon}
@@ -80,14 +85,17 @@ export default function Footer() {
         </div>
 
         <div
-          className="flex items-center gap-2 rounded-full px-4 py-2"
-          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
+          className="flex items-center gap-2 rounded-full px-3.5 py-1.5"
+          style={{
+            background: "rgba(52,211,153,0.06)",
+            border: "1px solid rgba(52,211,153,0.15)",
+          }}
         >
-          <span className="relative flex h-2 w-2">
+          <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </span>
-          <span className="text-xs text-emerald-400">ระบบทำงานปกติ</span>
+          <span className="text-xs text-emerald-400 font-medium">ระบบทำงานปกติ</span>
         </div>
       </div>
     </footer>

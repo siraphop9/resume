@@ -9,18 +9,18 @@ const skills = [
 ];
 
 const glassStyle = {
-  background: "rgba(255,255,255,0.04)",
-  border: "1px solid rgba(255,255,255,0.08)",
+  background: "rgba(255,255,255,0.03)",
+  border: "1px solid rgba(255,255,255,0.07)",
   backdropFilter: "blur(16px)",
 };
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.03 } }
+  show: { transition: { staggerChildren: 0.025 } }
 };
 const item = {
   hidden: { opacity: 0, y: 6 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.3 } }
+  show: { opacity: 1, y: 0, transition: { duration: 0.28 } }
 };
 
 export default function Resume() {
@@ -28,7 +28,7 @@ export default function Resume() {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.45 }}
       className="max-w-3xl mx-auto px-6 py-24"
     >
       {/* Header */}
@@ -36,15 +36,15 @@ export default function Resume() {
         <div
           className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-4"
           style={{
-            border: "1px solid rgba(0,144,255,0.25)",
-            background: "rgba(0,144,255,0.1)",
+            border: "1px solid rgba(79,142,247,0.2)",
+            background: "rgba(79,142,247,0.07)",
           }}
         >
-          <span className="text-sm font-medium" style={{ color: "#0090FF" }}>Overview</span>
+          <span className="text-sm font-medium" style={{ color: "#7C9EF9" }}>Overview</span>
         </div>
         <h1
           className="text-5xl font-bold tracking-tight"
-          style={{ color: "rgba(255,255,255,0.95)" }}
+          style={{ color: "rgba(230,235,255,0.95)" }}
         >
           Resume
         </h1>
@@ -52,29 +52,28 @@ export default function Resume() {
 
       {/* Education */}
       <section className="mb-16">
-        <h2 className="text-lg font-semibold mb-4" style={{ color: "rgba(255,255,255,0.6)" }}>
+        <h2
+          className="text-sm font-semibold mb-4 uppercase tracking-widest"
+          style={{ color: "rgba(180,195,240,0.4)" }}
+        >
           Education
         </h2>
         <div className="rounded-2xl p-6 transition-all" style={glassStyle}>
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-px rounded-t-2xl"
-            style={{ background: "linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent)" }}
-          />
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-xl font-semibold mb-1" style={{ color: "rgba(255,255,255,0.95)" }}>
+              <h3 className="text-xl font-semibold mb-1" style={{ color: "rgba(225,232,255,0.95)" }}>
                 Khon Kaen University
               </h3>
-              <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
+              <p className="text-sm" style={{ color: "rgba(180,195,240,0.5)" }}>
                 College of Computing — Information Technology
               </p>
             </div>
             <span
               className="text-xs px-3 py-1.5 rounded-full whitespace-nowrap font-medium"
               style={{
-                background: "rgba(0,144,255,0.12)",
-                border: "1px solid rgba(0,144,255,0.2)",
-                color: "#0090FF",
+                background: "rgba(79,142,247,0.08)",
+                border: "1px solid rgba(79,142,247,0.2)",
+                color: "#7C9EF9",
               }}
             >
               กำลังศึกษา
@@ -85,7 +84,10 @@ export default function Resume() {
 
       {/* Skills */}
       <section>
-        <h2 className="text-lg font-semibold mb-4" style={{ color: "rgba(255,255,255,0.6)" }}>
+        <h2
+          className="text-sm font-semibold mb-4 uppercase tracking-widest"
+          style={{ color: "rgba(180,195,240,0.4)" }}
+        >
           Skills & Technologies
         </h2>
         <motion.div
@@ -100,21 +102,21 @@ export default function Resume() {
               variants={item}
               className="text-sm px-3 py-1.5 rounded-xl cursor-default transition-all duration-200"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                color: "rgba(255,255,255,0.6)",
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,255,255,0.07)",
+                color: "rgba(180,200,255,0.55)",
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget;
-                el.style.borderColor = "rgba(0,144,255,0.4)";
-                el.style.color = "#5EB1EF";
-                el.style.background = "rgba(0,144,255,0.08)";
+                el.style.borderColor = "rgba(79,142,247,0.3)";
+                el.style.color = "#7C9EF9";
+                el.style.background = "rgba(79,142,247,0.07)";
               }}
               onMouseLeave={(e) => {
                 const el = e.currentTarget;
-                el.style.borderColor = "rgba(255,255,255,0.08)";
-                el.style.color = "rgba(255,255,255,0.6)";
-                el.style.background = "rgba(255,255,255,0.04)";
+                el.style.borderColor = "rgba(255,255,255,0.07)";
+                el.style.color = "rgba(180,200,255,0.55)";
+                el.style.background = "rgba(255,255,255,0.03)";
               }}
             >
               {skill}

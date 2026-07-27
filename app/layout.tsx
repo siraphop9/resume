@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Kanit } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import LayoutWrapper from "@/components/LayoutWrapper";
 
 const kanit = Kanit({
   subsets: ["latin", "thai"],
@@ -23,11 +22,7 @@ export default function RootLayout({
   return (
     <html lang="th" className={kanit.variable}>
       <body className="antialiased min-h-screen flex flex-col">
-        <div className="relative min-h-screen overflow-hidden flex flex-col">
-          <Navbar />
-          <main className="flex-grow mt-16">{children}</main>
-          <Footer />
-        </div>
+        <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
   );
