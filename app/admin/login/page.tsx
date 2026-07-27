@@ -2,10 +2,11 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Lock, Eye, EyeOff, Loader2 } from "lucide-react";
+import { Lock, Mail, Eye, EyeOff, Loader2 } from "lucide-react";
 
 export default function AdminLoginPage() {
     const router = useRouter();
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [show, setShow] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -31,7 +32,7 @@ export default function AdminLoginPage() {
             const res = await fetch("/api/admin/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ password }),
+                body: JSON.stringify({ email, password }),
             });
             const data = await res.json();
             if (res.ok) {
@@ -110,14 +111,14 @@ export default function AdminLoginPage() {
                     </p>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        {/* Password field */}
+                        {/* Email field */}
                         <div className="relative">
                             <input
-                                type={show ? "text" : "password"}
-                                placeholder="รหัสผ่าน"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                className="w-full h-12 rounded-xl px-4 pr-12 text-sm outline-none transition-all duration-200"
+                                type="email"
+                                placeholder="อีเมล (เช่น admin@gmail.com)"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full h-12 rounded-xl px-4 pl-11 text-sm outline-none transition-all duration-200"
                                 style={{
                                     background: "rgba(255,255,255,0.04)",
                                     border: error
@@ -133,6 +134,39 @@ export default function AdminLoginPage() {
                                 }}
                                 required
                                 autoFocus
+                            />
+                            <Mail
+                                className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
+                                style={{ color: "rgba(180,195,240,0.35)" }}
+                            />
+                        </div>
+
+                        {/* Password field */}
+                        <div className="relative">
+                            <input
+                                type={show ? "text" : "password"}
+                                placeholder="รหัสผ่าน"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full h-12 rounded-xl px-4 pl-11 pr-12 text-sm outline-none transition-all duration-200"
+                                style={{
+                                    background: "rgba(255,255,255,0.04)",
+                                    border: error
+                                        ? "1px solid rgba(248,113,113,0.4)"
+                                        : "1px solid rgba(255,255,255,0.08)",
+                                    color: "rgba(230,235,255,0.9)",
+                                }}
+                                onFocus={(e) => {
+                                    if (!error) e.currentTarget.style.borderColor = "rgba(79,142,247,0.4)";
+                                }}
+                                onBlur={(e) => {
+                                    if (!error) e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
+                                }}
+                                required
+                            />
+                            <Lock
+                                className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
+                                style={{ color: "rgba(180,195,240,0.35)" }}
                             />
                             <button
                                 type="button"
@@ -159,7 +193,7 @@ export default function AdminLoginPage() {
                         {/* Submit */}
                         <button
                             type="submit"
-                            disabled={loading || !password}
+                            disabled={loading || !email || !password}
                             className="w-full h-12 rounded-xl text-sm font-semibold transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-2 hover:-translate-y-0.5"
                             style={{
                                 background: "linear-gradient(135deg, #4F8EF7, #7C5FF5)",

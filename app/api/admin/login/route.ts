@@ -1,33 +1,32 @@
 import { NextResponse } from "next/server";
 import { signToken } from "@/lib/jwt";
-import { ensureAdminExists, getAdmin, verifyPassword } from "@/lib/adminAuth";
+import { ensureAdminExists, getAdminByEmail, verifyPassword } from "@/lib/adminAuth";
 
 export async function POST(req: Request) {
     try {
-        const { password } = await req.json();
-        if (!password) {
-            return NextResponse.json({ error: "กรุณากรอกรหัสผ่าน" }, { status: 400 });
+        const { email, password } = await req.json();
+        if (!email || !password) {
+            return NextResponse.json({ error: "กรุณากรอกอีเมลและรหัสผ่าน" }, { status: 400 });
         }
 
         // Seed admin ครั้งแรกจาก env ถ้ายังไม่มีใน DB
-        const initialPassword = process.env.ADMIN_PASSWORD;
-        if (initialPassword) {
-            await ensureAdminExists(initialPassword);
-        }
+        const initialPassword = process.env.ADMIN_PASSWORD ?? "admin1234";
+        const initialEmail = process.env.ADMIN_EMAIL ?? "admin@gmail.com";
+        await ensureAdminExists(initialPassword, initialEmail);
 
-        // ดึง admin จาก MongoDB
-        const admin = await getAdmin();
+        // ดึง admin จาก MongoDB โดย email
+        const admin = await getAdminByEmail(email);
         if (!admin) {
-            return NextResponse.json({ error: "ไม่พบบัญชีผู้ดูแลระบบ" }, { status: 500 });
+            return NextResponse.json({ error: "อีเมลหรือรหัสผ่านไม่ถูกต้อง" }, { status: 401 });
         }
 
         // ตรวจสอบ password กับ hash
         const valid = await verifyPassword(password, admin.passwordHash);
         if (!valid) {
-            return NextResponse.json({ error: "รหัสผ่านไม่ถูกต้อง" }, { status: 401 });
+            return NextResponse.json({ error: "อีเมลหรือรหัสผ่านไม่ถูกต้อง" }, { status: 401 });
         }
 
-        const token = await signToken({ role: "admin" });
+        const token = await signToken({ role: "admin", email: admin.email });
         const res = NextResponse.json({ ok: true });
         res.cookies.set("admin_token", token, {
             httpOnly: true,

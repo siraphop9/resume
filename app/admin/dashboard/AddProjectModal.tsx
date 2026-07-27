@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Plus, Image as ImageIcon, Tag, Loader2, Trash2 } from "lucide-react";
+import { X, Plus, Tag, Loader2 } from "lucide-react";
+import ImageUploader from "./ImageUploader";
 
 interface Props {
     onClose: () => void;
@@ -152,53 +153,40 @@ export default function AddProjectModal({ onClose, onSuccess }: Props) {
                     </div>
 
                     {/* Cover Image */}
-                    <div className="space-y-2">
-                        <label style={labelStyle} className="flex items-center gap-1.5">
-                            <ImageIcon className="w-3 h-3" /> Cover Image URL *
-                        </label>
-                        <input
-                            value={coverImage}
-                            onChange={(e) => setCoverImage(e.target.value)}
-                            placeholder="https://... หรือ /images/project.png"
-                            className="w-full h-11 px-4 text-sm outline-none transition-all duration-200"
-                            style={inputStyle}
-                            onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(79,142,247,0.4)")}
-                            onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)")}
-                            required
-                        />
-                    </div>
+                    <ImageUploader
+                        value={coverImage}
+                        onUploaded={(url) => {
+                            setCoverImage(url);
+                            // ถ้า gallery ว่างอยู่ auto-add cover เป็น gallery แรก
+                            if (url && gallery.length === 0) setGallery([url]);
+                        }}
+                        label="Cover Image *"
+                    />
 
                     {/* Gallery */}
                     <div className="space-y-2">
-                        <label style={labelStyle}>Gallery URLs (optional)</label>
-                        <div className="flex gap-2">
-                            <input
-                                value={galleryInput}
-                                onChange={(e) => setGalleryInput(e.target.value)}
-                                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addGallery(); } }}
-                                placeholder="URL รูปภาพ แล้วกด Enter หรือ Add"
-                                className="flex-1 h-10 px-4 text-sm outline-none transition-all duration-200"
-                                style={inputStyle}
-                                onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(79,142,247,0.4)")}
-                                onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)")}
-                            />
-                            <button
-                                type="button"
-                                onClick={addGallery}
-                                className="h-10 px-4 rounded-xl text-sm font-medium transition-all duration-150"
-                                style={{ background: "rgba(79,142,247,0.1)", border: "1px solid rgba(79,142,247,0.2)", color: "#7C9EF9" }}
-                            >
-                                Add
-                            </button>
-                        </div>
+                        <label
+                            className="text-xs uppercase tracking-widest font-semibold"
+                            style={{ color: "rgba(180,195,240,0.5)" }}
+                        >
+                            Gallery (เพิ่มรูปได้หลายรูป)
+                        </label>
+                        <ImageUploader
+                            onUploaded={(url) => {
+                                if (url && !gallery.includes(url)) setGallery((g) => [...g, url]);
+                            }}
+                            label="อัปโหลดรูป Gallery"
+                        />
                         {gallery.length > 0 && (
-                            <div className="flex flex-col gap-1.5">
+                            <div className="flex flex-col gap-1.5 mt-2">
                                 {gallery.map((url, i) => (
                                     <div
                                         key={i}
-                                        className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs"
+                                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs"
                                         style={{ background: "rgba(79,142,247,0.06)", border: "1px solid rgba(79,142,247,0.12)" }}
                                     >
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={url} alt="" className="w-10 h-7 object-cover rounded-md shrink-0" />
                                         <span className="truncate flex-1" style={{ color: "rgba(180,200,255,0.7)" }}>{url}</span>
                                         <button
                                             type="button"
