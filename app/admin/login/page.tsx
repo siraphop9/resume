@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
             });
             const data = await res.json();
             if (res.ok) {
-                router.replace("/admin/dashboard");
+                window.location.href = "/admin/dashboard";
             } else {
                 setError(data.error ?? "เกิดข้อผิดพลาด");
             }

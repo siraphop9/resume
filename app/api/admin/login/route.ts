@@ -9,18 +9,18 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "กรุณากรอกอีเมลและรหัสผ่าน" }, { status: 400 });
         }
 
-        // Seed admin ครั้งแรกจาก env ถ้ายังไม่มีใน DB
-        const initialPassword = process.env.ADMIN_PASSWORD ?? "admin1234";
-        const initialEmail = process.env.ADMIN_EMAIL ?? "admin@gmail.com";
-        await ensureAdminExists(initialPassword, initialEmail);
+        // Seed admin ครั้งแรกถ้ากำหนดไว้ใน env และ DB ยังว่างอยู่
+        if (process.env.ADMIN_PASSWORD) {
+            await ensureAdminExists(process.env.ADMIN_PASSWORD, process.env.ADMIN_EMAIL);
+        }
 
-        // ดึง admin จาก MongoDB โดย email
+        // ดึง admin จาก MongoDB
         const admin = await getAdminByEmail(email);
         if (!admin) {
             return NextResponse.json({ error: "อีเมลหรือรหัสผ่านไม่ถูกต้อง" }, { status: 401 });
         }
 
-        // ตรวจสอบ password กับ hash
+        // ตรวจสอบ password กับ hash ใน MongoDB
         const valid = await verifyPassword(password, admin.passwordHash);
         if (!valid) {
             return NextResponse.json({ error: "อีเมลหรือรหัสผ่านไม่ถูกต้อง" }, { status: 401 });

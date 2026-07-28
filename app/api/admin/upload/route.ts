@@ -27,6 +27,12 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "No file provided" }, { status: 400 });
         }
 
+        // ตรวจสอบประเภทไฟล์
+        const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/jpg"];
+        if (!ALLOWED_TYPES.includes(file.type)) {
+            return NextResponse.json({ error: "ประเภทไฟล์ไม่รองรับ (รองรับ: jpg, png, webp, gif)" }, { status: 400 });
+        }
+
         // ขนาดสูงสุด 5MB
         if (file.size > 5 * 1024 * 1024) {
             return NextResponse.json({ error: "ไฟล์ต้องไม่เกิน 5MB" }, { status: 400 });

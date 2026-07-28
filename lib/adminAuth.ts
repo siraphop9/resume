@@ -25,25 +25,21 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 
 const COLLECTION = "admin_users";
 
-/** ดึง admin record โดย email หรือ username */
+/** ดึง admin record โดย email เท่านั้น */
 export async function getAdminByEmail(email: string) {
     const db = await getDb();
     const cleanEmail = email.toLowerCase().trim();
-    // ค้นหาจาก email หรือ username = "admin"
-    return db.collection(COLLECTION).findOne({
-        $or: [{ email: cleanEmail }, { username: "admin" }]
-    });
+    return db.collection(COLLECTION).findOne({ email: cleanEmail });
 }
 
-/** สร้าง admin ครั้งแรก (ถ้ายังไม่มี) หรืออัปเดต email ถ้ายังไม่มี */
-export async function ensureAdminExists(initialPassword: string, initialEmail: string = "admin@gmail.com") {
+/** สร้าง admin ครั้งแรกถ้ายังไม่มีใน DB */
+export async function ensureAdminExists(initialPassword?: string, initialEmail?: string) {
     const db = await getDb();
     const col = db.collection(COLLECTION);
     const existing = await col.findOne({ username: "admin" });
-    const cleanEmail = initialEmail.toLowerCase().trim();
 
-    if (!existing) {
-        // สร้างใหม่
+    if (!existing && initialPassword) {
+        const cleanEmail = (initialEmail || "admin@gmail.com").toLowerCase().trim();
         const hash = await hashPassword(initialPassword);
         await col.insertOne({
             username: "admin",
@@ -51,23 +47,29 @@ export async function ensureAdminExists(initialPassword: string, initialEmail: s
             passwordHash: hash,
             createdAt: new Date(),
         });
-        console.log(`✅ [Admin] Created admin account (${cleanEmail}) in MongoDB`);
-    } else if (!existing.email) {
-        // migrate: เพิ่ม email ให้ account เดิม
-        await col.updateOne(
-            { username: "admin" },
-            { $set: { email: cleanEmail } }
-        );
-        console.log(`✅ [Admin] Updated admin email (${cleanEmail}) in MongoDB`);
+        console.log(`✅ [Admin] Initialized admin account (${cleanEmail}) in MongoDB`);
     }
 }
 
-/** เปลี่ยน password */
-export async function updateAdminPassword(newPassword: string) {
+/** เปลี่ยน password และ email (ถ้ามีระบุ) */
+export async function updateAdminAccount(newPassword?: string, newEmail?: string) {
     const db = await getDb();
-    const hash = await hashPassword(newPassword);
+    const updates: Record<string, any> = { updatedAt: new Date() };
+
+    if (newPassword) {
+        updates.passwordHash = await hashPassword(newPassword);
+    }
+    if (newEmail) {
+        updates.email = newEmail.toLowerCase().trim();
+    }
+
     await db.collection(COLLECTION).updateOne(
         { username: "admin" },
-        { $set: { passwordHash: hash, updatedAt: new Date() } }
+        { $set: updates }
     );
+}
+
+/** เปลี่ยน password (legacy wrapper) */
+export async function updateAdminPassword(newPassword: string) {
+    return updateAdminAccount(newPassword);
 }
