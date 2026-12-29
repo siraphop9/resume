@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
-import { signToken } from "@/server/session";
+import { adminEnabled, signToken } from "@/server/session";
 import { ensureAdminExists, getAdminByEmail, verifyPassword } from "@/server/admin";
 
 export async function POST(req: Request) {
+    if (!adminEnabled()) {
+        return NextResponse.json({ error: "แอดมินปิดอยู่ ต้องตั้งค่า ADMIN_SECRET บนเซิร์ฟเวอร์ก่อน" }, { status: 503 });
+    }
+
     try {
         const { email, password } = await req.json();
         if (!email || !password) {
