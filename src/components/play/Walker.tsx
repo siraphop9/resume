@@ -12,15 +12,12 @@ interface Props {
   seconds: number;
   /** จุดเริ่มต้นของรอบ 0–1 */
   offset: number;
-  label?: string;
-  /** ยกป้ายชื่อขึ้นกี่พิกเซล กันป้ายทับกันเมื่อเดินสวนกัน */
-  lift?: number;
   /** คำพูดเมื่อถูกกด */
-  says?: string;
+  says: string;
 }
 
 /** ตัวละครที่เดินไปกลับตามขอบล่างของกล่องแม่ กดแล้วหยุดเล่นท่า */
-export default function Walker({ kind, scale, seconds, offset, label, lift = 0, says }: Props) {
+export default function Walker({ kind, scale, seconds, offset, says }: Props) {
   const [trick, setTrick] = useState<Pose | null>(null);
   const next = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -45,12 +42,12 @@ export default function Walker({ kind, scale, seconds, offset, label, lift = 0, 
       <button
         type="button"
         onClick={play}
-        aria-label={says ? `ทักทายตัวละคร ${kind}` : `ตัวละครของ ${label ?? kind}`}
-        className={`pointer-events-auto relative block ${label ? "drop-in" : ""}`}
+        aria-label={`ทักทายตัวละคร ${kind}`}
+        className="pointer-events-auto relative block"
       >
-        {(label || trick) && (
-          <span style={{ marginBottom: lift }} className={`absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg px-2.5 py-0.5 text-sm font-semibold ${trick && says ? "bg-white text-ink shadow-md" : "text-white"}`}>
-            {trick && says ? says : label}
+        {trick && (
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg px-2.5 py-0.5 text-sm font-semibold bg-white text-ink shadow-md">
+            {says}
           </span>
         )}
         <span className="turn block" style={time}>

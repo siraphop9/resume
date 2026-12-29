@@ -15,13 +15,13 @@ npm run dev
 ```
 src/
 ├── app/
-│   ├── (site)/        หน้าสาธารณะ: หน้าแรก, projects, resume, contact
+│   ├── (site)/        หน้าสาธารณะ: หน้าแรก (ผลงานและเรซูเม่อยู่ในนี้), projects/<slug>, resume, contact
 │   ├── admin/         หน้าล็อกอินและแดชบอร์ด
 │   └── api/           route handlers
 ├── components/
 │   ├── admin/         modal และตัวอัปโหลดรูปของแอดมิน
 │   ├── layout/        Navbar, Footer
-│   └── projects/      แถบโปรเจกต์เด่น และตารางโปรเจกต์จากฐานข้อมูล
+│   └── projects/      โลโก้แอป และตารางโปรเจกต์จากฐานข้อมูล
 ├── config/site.ts     โซเชียลและทักษะ
 ├── content/showcase.ts  โปรเจกต์เด่น (LinkDonate, Happy Write)
 ├── lib/               ฟังก์ชันที่ใช้ได้ทั้ง client และ server

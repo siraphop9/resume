@@ -32,12 +32,24 @@ export default function PageMotion({ children }: { children: React.ReactNode }) 
       });
     }, { rootMargin: "0px 0px -8% 0px" });
 
-    const items = [...el.querySelectorAll<HTMLElement>("[data-reveal]")].filter((x) => x.getBoundingClientRect().top > window.innerHeight);
-    for (const item of items) {
-      item.dataset.reveal = "wait";
-      observer.observe(item);
-    }
+    const seen = new Set<HTMLElement>();
+    const items: HTMLElement[] = [];
+    const scan = () => {
+      for (const item of el.querySelectorAll<HTMLElement>("[data-reveal]")) {
+        if (seen.has(item)) continue;
+        seen.add(item);
+        if (item.getBoundingClientRect().top <= window.innerHeight) continue;
+        item.dataset.reveal = "wait";
+        items.push(item);
+        observer.observe(item);
+      }
+    };
+    scan();
+    // เนื้อหาที่มาทีหลัง เช่น ผลงานจากฐานข้อมูล
+    const late = new MutationObserver(scan);
+    late.observe(el, { childList: true, subtree: true });
     return () => {
+      late.disconnect();
       observer.disconnect();
       for (const item of items) if (item.dataset.reveal === "wait") item.dataset.reveal = "";
     };

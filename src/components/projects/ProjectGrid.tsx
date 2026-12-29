@@ -38,10 +38,10 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
 
   return (
     <section className="overflow-x-clip"><div className="wrap py-12 lg:py-16">
-      <h2 data-reveal="" className="text-3xl sm:text-4xl">อัลบั้มงานเก่า</h2>
+      <h2 data-reveal="" suppressHydrationWarning className="text-3xl sm:text-4xl">อัลบั้มงานเก่า</h2>
       <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
         {projects.map((p, i) => (
-          <li key={p._id} data-reveal="" className={SPANS[i % SPANS.length]}>
+          <li key={p._id} data-reveal="" suppressHydrationWarning className={SPANS[i % SPANS.length]}>
             <button onClick={() => setSelected(p)} className="group block w-full rounded-[28px] bg-mist p-3 pb-6 text-left text-ink shadow-soft transition-[rotate,scale] duration-200 hover:scale-[1.02] hover:rotate-0! sm:p-4 sm:pb-8" style={{ rotate: `${TILTS[i % TILTS.length]}deg` }}>
               <span className="block overflow-hidden rounded-[18px] bg-white"><img src={projectImage(p.coverImage, 800)} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-106" /></span>
               <span className="mt-4 block px-2 font-display text-xl group-hover:underline sm:text-2xl">{p.title}</span>

@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Eraser } from "lucide-react";
 import { useRef, useState, useSyncExternalStore } from "react";
@@ -8,6 +7,8 @@ import { useMotionOn } from "@/lib/motion";
 import Clouds from "./Clouds";
 import HillWalk from "./HillWalk";
 import InkCanvas, { type InkHandle } from "./InkCanvas";
+import AppIcon from "@/components/projects/AppIcon";
+import SectionLink from "@/components/layout/SectionLink";
 import MotionToggle from "./MotionToggle";
 import Walker from "./Walker";
 
@@ -55,8 +56,8 @@ export default function HeroDesk() {
           <h1 className="text-[clamp(2.5rem,5.2vw,4.25rem)]"><span className="enter block">สวัสดีครับ</span><span className="enter block [--d:0.12s]">ผมก้อง</span></h1>
           <p className="enter mt-4 max-w-md [--d:0.26s] text-lg text-soft sm:text-xl">ทำเว็บและแอปที่มีคนใช้จริง เรียน IT ที่วิทยาลัยการคอมพิวเตอร์ <span className="whitespace-nowrap">ม.ขอนแก่น</span></p>
           <div className="enter mt-7 flex [--d:0.38s] flex-wrap gap-3 *:pointer-events-auto">
-            <Link href="/projects" className="btn btn-main">ดูผลงาน <ArrowRight className="size-4" /></Link>
-            <Link href="/resume" className="btn btn-plain">เรซูเม่</Link>
+            <SectionLink section="projects" className="btn btn-main">ดูผลงาน <ArrowRight className="size-4" /></SectionLink>
+            <SectionLink section="resume" className="btn btn-plain">เรซูเม่</SectionLink>
           </div>
           <div className="enter pointer-events-auto mt-10 [--d:0.6s] hidden w-fit items-center gap-1 pointer-fine:lg:flex">
             <span className="mr-2 text-soft">{drawn ? "เลือกสีปากกา" : "ลองวาดเล่นบนฟ้า หรือลากภาพดูก็ได้"}</span>
@@ -78,13 +79,15 @@ export default function HeroDesk() {
             <Image src="/me/portrait.webp" alt="ก้องยิ้มถ่ายรูปหน้ากระจก ใส่เสื้อโปโลสีส้มแดง" fill priority sizes="(min-width:1024px) 390px, 62vw" draggable={false} className="object-cover" />
           </div></div>
           <motion.div {...loose(-6, "top-[36%] left-0 w-[25%]")}>
-            <div className="enter-pop [--d:0.55s]"><div className="floaty alive">
+            <div className="enter-pop [--d:0.55s]"><div className="floaty alive relative">
             <Image src="/projects/happy-write/planner.webp" alt="แพลนเนอร์ใน Happy Write บน iPad" width={1000} height={1333} priority draggable={false} sizes="(min-width:1024px) 150px, 25vw" className="screen h-auto w-full" />
+              <AppIcon project={{ slug: "happy-write" }} className="absolute -bottom-[7%] -left-[12%] h-auto w-[38%]" />
             </div></div>
           </motion.div>
           <motion.div {...loose(3, "right-0 -bottom-[4%] w-[46%]")}>
-            <div className="enter-pop [--d:0.7s]"><div className="floaty alive [animation-delay:-3s]">
+            <div className="enter-pop [--d:0.7s]"><div className="floaty alive relative [animation-delay:-3s]">
             <Image src="/projects/linkdonate/dashboard.webp" alt="หน้าแดชบอร์ดของ LinkDonate" width={1600} height={1000} priority draggable={false} sizes="(min-width:1024px) 290px, 46vw" className="screen h-auto w-full" />
+              <AppIcon project={{ slug: "linkdonate" }} className="absolute -right-[4%] -bottom-[14%] h-auto w-[24%]" />
             </div></div>
           </motion.div>
           <motion.p {...loose(4, "top-[8%] right-0")}>

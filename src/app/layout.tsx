@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" className={`${body.variable} ${display.variable} ${hand.variable}`} suppressHydrationWarning>
+    <html lang="th" data-scroll-behavior="smooth" className={`${body.variable} ${display.variable} ${hand.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} /></head>
       <body className="antialiased">{children}</body>
     </html>

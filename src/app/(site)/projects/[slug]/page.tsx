@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import AppIcon from "@/components/projects/AppIcon";
 import Wave from "@/components/layout/Wave";
 import { SHOWCASE } from "@/content/showcase";
 
@@ -35,12 +36,15 @@ export default async function ProjectPage({ params }: Props) {
     <article>
       <header className="bg-linear-to-b from-sky to-mist">
         <div className="wrap py-10 lg:py-14">
-          <Link href="/projects" className="-ml-1 inline-flex min-h-11 items-center gap-2 font-medium">
+          <Link href="/#projects" className="-ml-1 inline-flex min-h-11 items-center gap-2 font-medium">
             <ArrowLeft className="size-4" /> ผลงานทั้งหมด
           </Link>
           <div className="enter mt-4 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
             <div>
-              <h1 className="text-5xl sm:text-6xl">{p.title}</h1>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <AppIcon project={p} className="size-20 sm:size-24" />
+                <h1 className="text-5xl sm:text-6xl">{p.title}</h1>
+              </div>
               <p className="mt-4 text-xl font-medium sm:text-2xl">{p.headline}</p>
               <p className="mt-4 max-w-prose text-lg text-soft">{p.summary}</p>
               <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="btn btn-main mt-8">
@@ -97,7 +101,8 @@ export default async function ProjectPage({ params }: Props) {
       <div data-reveal="" className="wrap pb-10">
       <Link href={`/projects/${next.slug}`} className="group block rounded-[32px] bg-sky transition-colors hover:bg-[#bfe0f9]">
         <span className="flex items-center justify-between gap-6 px-6 py-8 sm:px-10">
-          <span>
+          <AppIcon project={next} className="size-16 sm:size-20" />
+          <span className="grow">
             <span className="block">โปรเจกต์ถัดไป</span>
             <span className="font-display text-3xl sm:text-4xl">{next.title}</span>
           </span>
