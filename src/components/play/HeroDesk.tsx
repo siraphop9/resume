@@ -51,11 +51,11 @@ export default function HeroDesk() {
       <Clouds />
       <InkCanvas ref={ink} color={pen} size={7} onStart={() => setDrawn(true)} className="absolute inset-0 size-full" />
 
-      <div className="wrap pointer-events-none relative grid grow items-center gap-10 pt-8 lg:grid-cols-[1fr_1.1fr] lg:pt-4">
+      <div className="wrap pointer-events-none relative grid grow items-center gap-6 pt-6 sm:gap-10 sm:pt-8 lg:grid-cols-[1fr_1.1fr] lg:pt-4">
         <div>
-          <h1 className="text-[clamp(2.5rem,5.2vw,4.25rem)]"><span className="enter block">สวัสดีครับ</span><span className="enter block [--d:0.12s]">ผมก้อง</span></h1>
-          <p className="enter mt-4 max-w-md [--d:0.26s] text-lg text-soft sm:text-xl">ทำเว็บและแอปที่มีคนใช้จริง เรียน IT ที่วิทยาลัยการคอมพิวเตอร์ <span className="whitespace-nowrap">ม.ขอนแก่น</span></p>
-          <div className="enter mt-7 flex [--d:0.38s] flex-wrap gap-3 *:pointer-events-auto">
+          <h1 className="text-[clamp(2.125rem,5.2vw,4.25rem)]"><span className="enter block">สวัสดีครับ</span><span className="enter block [--d:0.12s]">ผมก้อง</span></h1>
+          <p className="enter mt-3 max-w-md [--d:0.26s] text-base sm:mt-4 text-soft sm:text-xl">ทำเว็บและแอปที่มีคนใช้จริง เรียน IT ที่วิทยาลัยการคอมพิวเตอร์ <span className="whitespace-nowrap">ม.ขอนแก่น</span></p>
+          <div className="enter mt-5 flex sm:mt-7 [--d:0.38s] flex-wrap gap-3 *:pointer-events-auto">
             <SectionLink section="projects" className="btn btn-main">ดูผลงาน <ArrowRight className="size-4" /></SectionLink>
             <SectionLink section="resume" className="btn btn-plain">เรซูเม่</SectionLink>
           </div>
@@ -74,7 +74,7 @@ export default function HeroDesk() {
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[580px]">
+        <div className="relative mx-auto aspect-[1/0.92] w-[88%] max-w-[580px] sm:w-full">
           <div className="enter-pop absolute inset-x-[17%] top-[2%] bottom-[4%] [--d:0.15s]"><div className="blob alive relative size-full overflow-hidden bg-peach">
             <Image src="/me/portrait.webp" alt="ก้องยิ้มถ่ายรูปหน้ากระจก ใส่เสื้อโปโลสีส้มแดง" fill priority sizes="(min-width:1024px) 390px, 62vw" draggable={false} className="object-cover" />
           </div></div>

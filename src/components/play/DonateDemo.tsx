@@ -179,8 +179,8 @@ export default function DonateDemo() {
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-5">
-      <div ref={stage} className="relative isolate min-h-[340px] scroll-mt-20 overflow-hidden rounded-[32px] bg-[#234a6e] [container-type:inline-size] lg:col-span-3">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
+      <div ref={stage} className="relative isolate min-h-[270px] sm:min-h-[340px] scroll-mt-20 overflow-hidden rounded-[32px] bg-[#234a6e] [container-type:inline-size] lg:col-span-3">
         <video ref={video} muted loop playsInline preload="none" poster={`${DIR}/poster.webp`} aria-hidden="true" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-black/25" />
         <div className="absolute top-4 left-4 flex items-center gap-2 text-xs font-bold text-white">
@@ -205,8 +205,8 @@ export default function DonateDemo() {
 
           <div role="group" aria-label="ช่องทางโอน" className="mt-4 grid grid-cols-3 gap-1 rounded-full border border-[#d7dee8] p-1">
             {TABS.map((t, i) => (
-              <button key={t.label} type="button" aria-pressed={tab === i} onClick={() => setTab(i)} className={`flex min-h-10 items-center justify-center gap-1.5 rounded-full px-1 text-sm font-semibold whitespace-nowrap transition-colors ${tab === i ? "bg-[#2563eb] text-white" : "hover:bg-[#eef3fb]"}`}>
-                {t.icon ? <img src={`${DIR}/${t.icon}`} alt="" className="size-4 object-contain" /> : <Building2 className="size-4" />}{t.label}
+              <button key={t.label} type="button" aria-pressed={tab === i} onClick={() => setTab(i)} className={`flex min-h-10 items-center justify-center gap-1.5 rounded-full px-1 text-sm font-semibold whitespace-nowrap transition-colors max-[389px]:gap-1 max-[389px]:text-[13px] max-[359px]:text-xs max-[359px]:*:hidden ${tab === i ? "bg-[#2563eb] text-white" : "hover:bg-[#eef3fb]"}`}>
+                {t.icon ? <img src={`${DIR}/${t.icon}`} alt="" className="size-4 shrink-0 object-contain" /> : <Building2 className="size-4 shrink-0" />}{t.label}
               </button>
             ))}
           </div>
