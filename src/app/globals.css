@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body), "IBM Plex Sans Thai", sans-serif;
+  --font-display: var(--font-mitr), "Mitr", sans-serif;
+}
+
+@theme {
+  /* โทนฟ้าเช้า: พื้นฟ้าอ่อน ตัวหนังสือกรมท่า ปุ่มส้มอมแดง */
+  --color-sky: #cfe8fb;
+  --color-mist: #eaf5fd;
+  --color-ink: #17324d;
+  --color-soft: #47617a;
+  --color-line: #d3e3ef;
+  --color-coral: #d2452b;
+  --color-peach: #ffb59e;
+  --color-blush: #ffece5;
+  --shadow-soft: 0 10px 24px -12px rgb(23 50 77 / 0.3);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: light; }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  ::selection { background: var(--color-ink); color: #fff; }
+
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: translate 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), scale 0.15s, box-shadow 0.25s;
+  &:hover { translate: 0 -3px; box-shadow: 0 12px 20px -10px rgb(23 50 77 / 0.45); }
+  &:active { translate: 0 0; scale: 0.95; }
+  & svg { transition: translate 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  &:hover svg { translate: 4px 0; }
+}
+
+@utility btn-main { background: var(--color-coral); color: #fff; }
+@utility btn-plain { background: #fff; color: var(--color-ink); border: 1.5px solid var(--color-line); }
+
+/* กรอบหน้าจอของภาพผลงาน */
+@utility screen {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(23 50 77 / 0.08), 0 20px 40px -18px rgb(23 50 77 / 0.4);
+}
+
+/* ── ตัวละครพิกเซล ── */
+.sprite {
+  image-rendering: pixelated;
+  background-position-x: var(--from);
+  animation: sprite linear infinite;
+}
+@keyframes sprite { from { background-position-x: var(--from); } to { background-position-x: var(--to); } }
+
+/* --rest คือจุดยืนเมื่อผู้ใช้ปิดภาพเคลื่อนไหว */
+.stroll { transform: translate(var(--rest), calc(var(--hill, 0px) * var(--rest-hill))); animation: stroll linear infinite; }
+/* เดินไปกลับ ความสูงตาม hillAt() ใน src/lib/hill.ts (พื้นราบเมื่อไม่ได้ตั้ง --hill) */
+@keyframes stroll {
+  0%, 100% { transform: translate(0%, calc(var(--hill, 0px) * 1)); }
+  4.167%, 95.83% { transform: translate(8.333%, calc(var(--hill, 0px) * 0.707)); }
+  8.333%, 91.67% { transform: translate(16.67%, calc(var(--hill, 0px) * 0)); }
+  12.5%, 87.5% { transform: translate(25%, calc(var(--hill, 0px) * -0.707)); }
+  16.67%, 83.33% { transform: translate(33.33%, calc(var(--hill, 0px) * -1)); }
+  20.83%, 79.17% { transform: translate(41.67%, calc(var(--hill, 0px) * -0.707)); }
+  25%, 75% { transform: translate(50%, calc(var(--hill, 0px) * 0)); }
+  29.17%, 70.83% { transform: translate(58.33%, calc(var(--hill, 0px) * 0.707)); }
+  33.33%, 66.67% { transform: translate(66.67%, calc(var(--hill, 0px) * 1)); }
+  37.5%, 62.5% { transform: translate(75%, calc(var(--hill, 0px) * 0.707)); }
+  41.67%, 58.33% { transform: translate(83.33%, calc(var(--hill, 0px) * 0)); }
+  45.83%, 54.17% { transform: translate(91.67%, calc(var(--hill, 0px) * -0.707)); }
+  50% { transform: translate(100%, calc(var(--hill, 0px) * -1)); }
+}
+.turn { animation: turn linear infinite; }
+@keyframes turn { 0%, 49.9% { transform: scaleX(1); } 50%, 100% { transform: scaleX(-1); } }
+
+.alert-pop { animation: alert-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes alert-pop { from { transform: scale(0.4) rotate(-6deg); opacity: 0; } }
+
+.hand { font-family: var(--font-mali), cursive; }
+
+.blob { border-radius: 58% 42% 48% 52% / 52% 48% 52% 48%; }
+
+dialog::backdrop { background: rgb(23 50 77 / 0.55); }
+
+/* ── การเคลื่อนไหวของหน้า ── ใช้ translate/scale แยกจาก transform เพื่อไม่ชนกับการลากและการเอียง */
+.enter { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: var(--d, 0s); }
+.enter-pop { animation: pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; translate: 0 36px; } }
+@keyframes pop { from { opacity: 0; scale: 0.6; } }
+
+[data-reveal="wait"] { opacity: 0; }
+[data-reveal="in"] { animation: rise 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+[data-reveal="in"].reveal-pop { animation: pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+[data-reveal="in"].reveal-write { animation: write 1.3s linear backwards; }
+@keyframes write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+
+/* ของที่ขยับตลอดเวลา ใส่ class alive คู่กันเพื่อให้หยุดได้ */
+.floaty { animation: floaty 6s ease-in-out infinite alternate; }
+@keyframes floaty { from { translate: 0 -5px; } to { translate: 0 7px; } }
+.blob { animation: blob 11s ease-in-out infinite alternate; }
+@keyframes blob { to { border-radius: 46% 54% 56% 44% / 47% 56% 44% 53%; } }
+.wave { animation: wave 9s ease-in-out infinite alternate; }
+@keyframes wave { to { transform: translateX(-13.7%); } }
+.cloud { transform: translateX(var(--rest)); animation: cloud linear infinite; }
+@keyframes cloud { from { transform: translateX(calc(var(--w) * -1)); } to { transform: translateX(100%); } }
+
+.coin { animation: coin 1.5s cubic-bezier(0.3, 0, 0.7, 1) both; }
+@keyframes coin { 0% { translate: 0 -40px; opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { translate: var(--dx) 330px; rotate: 540deg; opacity: 0; } }
+.drop-in { animation: drop-in 0.8s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes drop-in { from { translate: 0 -160px; } }
+.fade-in { animation: fade-in 0.35s ease-out; }
+@keyframes fade-in { from { opacity: 0; scale: 0.98; } }
+
+dialog, dialog::backdrop { transition: opacity 0.3s, translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.35s allow-discrete, display 0.35s allow-discrete; opacity: 0; }
+dialog { translate: 0 28px; }
+dialog[open], dialog[open]::backdrop { opacity: 1; translate: 0 0; }
+@starting-style {
+  dialog[open], dialog[open]::backdrop { opacity: 0; }
+  dialog[open] { translate: 0 28px; }
+}
+
+/* ปิดการเคลื่อนไหว: data-motion ตั้งใน src/lib/motion-script.ts ตัวละครและเมฆค้างอยู่กับที่ ที่เหลือไม่ขยับ */
+[data-motion="off"] {
+  scroll-behavior: auto;
+  & *:not(.sprite, .stroll, .turn, .alive), & ::before, & ::after, & ::backdrop { transition: none !important; animation: none !important; }
+  & :is(.sprite, .stroll, .turn, .alive) { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) * { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  [data-reveal] { opacity: 1 !important; animation: none !important; }
+}

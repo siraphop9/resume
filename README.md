@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio ของ Siraphop
 
-## Getting Started
+เว็บแสดงผลงาน สร้างด้วย Next.js 16 (App Router), Tailwind CSS 4, MongoDB และ Cloudinary
 
-First, run the development server:
+## เริ่มใช้งาน
 
 ```bash
+npm install
+cp .env.example .env.local   # แล้วใส่ค่าให้ครบ
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## โครงสร้าง
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/
+│   ├── (site)/        หน้าสาธารณะ: หน้าแรก, projects, resume, contact
+│   ├── admin/         หน้าล็อกอินและแดชบอร์ด
+│   └── api/           route handlers
+├── components/
+│   ├── admin/         modal และตัวอัปโหลดรูปของแอดมิน
+│   ├── layout/        Navbar, Footer
+│   └── projects/      แถบโปรเจกต์เด่น และตารางโปรเจกต์จากฐานข้อมูล
+├── config/site.ts     โซเชียลและทักษะ
+├── content/showcase.ts  โปรเจกต์เด่น (LinkDonate, Happy Write)
+├── lib/               ฟังก์ชันที่ใช้ได้ทั้ง client และ server
+├── server/            โค้ดฝั่ง server เท่านั้น: ฐานข้อมูล, session, Cloudinary
+├── types/             type ที่ใช้ร่วมกัน
+└── proxy.ts           กันหน้า /admin/dashboard
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## เพิ่มโปรเจกต์
 
-## Learn More
+- **โปรเจกต์ทั่วไป** เพิ่มผ่าน `/admin` ข้อมูลเก็บใน MongoDB
+- **โปรเจกต์เด่น** ที่มีหน้าของตัวเอง เพิ่มใน `src/content/showcase.ts` และวางภาพใน `public/projects/<slug>/`
 
-To learn more about Next.js, take a look at the following resources:
+## รูปเจ้าของเว็บ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `public/me/portrait.webp` รูปหน้าแรก พื้นโปร่งใส 851x1113
+- `public/me/faces.webp` รูปหน้าติดต่อ
